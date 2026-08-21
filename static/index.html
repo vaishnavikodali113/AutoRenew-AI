@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razorpay Agent Studio — AI-Powered Subscription Recovery Suite</title>
+  <meta name="description" content="Predict, prevent, recover, and convert failed subscription payments with Razorpay's AI-Powered Agent Suite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+  <!-- 3D Decorative Orbs & Shapes -->
+  <div class="decor-orb orb-pink"></div>
+  <div class="decor-orb orb-purple"></div>
+  <div class="decor-orb orb-yellow"></div>
+  <div class="decor-orb orb-blue"></div>
+  <div class="decor-torus torus-1"></div>
+  <div class="decor-torus torus-2"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="logo-box">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+            <path d="M8 14l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+                <stop stop-color="#7C5CFC"/>
+                <stop offset="1" stop-color="#F97794"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">Razorpay Agent Studio</span>
+          <span class="brand-tag">Subscription Recovery Suite</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#agents">Agent Suite</a>
+        <a href="#demo">Live Chat Demo</a>
+        <a href="#calculator">ROI Calculator</a>
+        <a href="#intelligence">Live Intelligence</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary" id="nav-sim-btn">
+          <span class="pulse-dot-nav"></span>
+          <span>Run Agent Simulation</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="badge-pill">
+          <span class="badge-sparkle">✨</span>
+          <span>Razorpay Agent Studio • Claude Agent SDK</span>
+        </div>
+
+        <h1 class="hero-title">
+          Recover <span class="gradient-text">20–40% Leakage</span> Before Subscriptions Fail.
+        </h1>
+
+        <p class="hero-description">
+          A closed-loop AI agent suite that attacks involuntary churn across the full lifecycle: 
+          <strong>predict risk</strong> before renewal, <strong>sequence adaptive dunning</strong>, and <strong>update cards natively inside chat</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-hero-primary" id="hero-demo-btn">
+            <span>Try Interactive Chat Demo</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-hero-secondary" id="hero-calc-btn">
+            <span>Calculate Your Revenue Leakage</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="stat-num gradient-text">20-40%</div>
+            <div class="stat-lbl">Involuntary Churn Recovered</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat-item">
+            <div class="stat-num">0 App Hops</div>
+            <div class="stat-lbl">In-Chat Tokenized Resolution</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat-item">
+            <div class="stat-num green-text">₹0 Margin Waste</div>
+            <div class="stat-lbl">Gated Discount Governance</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero 3D Graphic Mockup -->
+      <div class="hero-graphic">
+        <div class="laptop-container">
+          <div class="laptop-screen">
+            <div class="screen-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="screen-title">Agent Studio Console</span>
+            </div>
+            <div class="screen-body">
+              <div class="live-agent-card">
+                <div class="agent-chip">🔮 Prediction Agent</div>
+                <div class="agent-msg-box">
+                  <div class="msg-author">Pre-Emptive Risk Scanner</div>
+                  <div class="msg-text">Flagged <strong>High Risk</strong>: Card •••• 4321 expires in 3 days. Triggering pre-emptive WhatsApp nudge.</div>
+                </div>
+              </div>
+
+              <div class="live-agent-card">
+                <div class="agent-chip pink">📩 Dunning Agent</div>
+                <div class="agent-msg-box">
+                  <div class="msg-author">Lifecycle Segmentation</div>
+                  <div class="msg-text">Subscriber LTV ₹8,500 ≥ threshold. Gated offer: 10% discount + 5d grace period approved.</div>
+                </div>
+              </div>
+
+              <div class="live-agent-card">
+                <div class="agent-chip blue">💳 Card-in-Chat Agent</div>
+                <div class="agent-msg-box">
+                  <div class="msg-author">In-Thread Tokenization</div>
+                  <div class="msg-text">✅ Card tokenized via Razorpay Vault. Immediate retry successful! ₹999 saved.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-keyboard">
+            <div class="trackpad"></div>
+          </div>
+        </div>
+
+        <!-- Floating 3D Elements -->
+        <div class="floating-heart-box glass-card">
+          <span class="heart-icon">💖</span>
+          <div class="heart-text">
+            <strong>35% Higher Conversion</strong>
+            <span>vs traditional web redirects</span>
+          </div>
+        </div>
+
+        <div class="floating-pie-box glass-card">
+          <div class="pie-title">Recovery Split</div>
+          <div class="pie-row">
+            <span class="pie-dot pre"></span>
+            <span>Pre-Failure: 34%</span>
+          </div>
+          <div class="pie-row">
+            <span class="pie-dot post"></span>
+            <span>Post-Failure: 66%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Agent Suite Showcase Section -->
+  <section class="section" id="agents">
+    <div class="section-container">
+      <div class="section-header center">
+        <span class="section-badge">THREE-AGENT ARCHITECTURE</span>
+        <h2 class="section-title">A Closed-Loop Agent Pipeline</h2>
+        <p class="section-subtitle">Predict → Prevent → Recover → Convert natively on Razorpay Agent Studio</p>
+      </div>
+
+      <div class="agents-grid">
+        <!-- Agent 1 -->
+        <div class="agent-feature-card purple-glow">
+          <div class="card-number">01</div>
+          <div class="agent-icon-box purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Involuntary Churn Prediction Agent</h3>
+          <span class="agent-stage-tag">Pre-Failure (Proactive)</span>
+          <p>
+            Scores subscribers on 6 weighted failure risk signals (card expiry proximity, decline history, engagement recency, tenure, amount) before renewal.
+          </p>
+          <ul class="agent-bullet-list">
+            <li>Pre-emptive card-expiry nudges (T-14d, T-7d, T-2d)</li>
+            <li>Multi-channel escalation (Email → SMS → WhatsApp)</li>
+            <li>Direct routing to Card-Update-in-Chat agent</li>
+          </ul>
+          <div class="card-footer">
+            <span class="metric-pill">North Star: Pre-failure save %</span>
+          </div>
+        </div>
+
+        <!-- Agent 2 -->
+        <div class="agent-feature-card pink-glow">
+          <div class="card-number">02</div>
+          <div class="agent-icon-box pink">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Lifecycle-Aware Dunning Agent</h3>
+          <span class="agent-stage-tag pink">Post-Failure (Reactive)</span>
+          <p>
+            Sequences recovery by failure history & churn risk score rather than blanket playbooks. Protects merchant margin with gated discount logic.
+          </p>
+          <ul class="agent-bullet-list">
+            <li>Adaptive tone (Informational → Friendly → Urgent → Personal)</li>
+            <li>Triple-gated discount approval (Segment × Risk ≥70 × LTV ≥₹5k)</li>
+            <li>Fatigue guardrail capping maximum touches per rolling window</li>
+          </ul>
+          <div class="card-footer">
+            <span class="metric-pill pink">Margin-Positive Recovery</span>
+          </div>
+        </div>
+
+        <!-- Agent 3 -->
+        <div class="agent-feature-card blue-glow">
+          <div class="card-number">03</div>
+          <div class="agent-icon-box blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>Card-Update-in-Chat Agent</h3>
+          <span class="agent-stage-tag blue">Conversion Moment</span>
+          <p>
+            Removes friction by letting customers update failing or expired cards inside WhatsApp/SMS threads without switching to app or website.
+          </p>
+          <ul class="agent-bullet-list">
+            <li>Secure tokenized in-chat entry (Razorpay Vault integration)</li>
+            <li>Immediate automatic charge retry in the same session</li>
+            <li>PCI-DSS compliant zero-PAN plain text transit</li>
+          </ul>
+          <div class="card-footer">
+            <span class="metric-pill blue">Zero App Hop Conversion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Chat Experience Demo Section -->
+  <section class="section alt-bg" id="demo">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">INTERACTIVE DEMO</span>
+        <h2 class="section-title">Experience Card Update in Chat</h2>
+        <p class="section-subtitle">Test how customers update payment details in WhatsApp without leaving the conversation thread.</p>
+      </div>
+
+      <div class="demo-grid">
+        <!-- Interactive Chat Phone Container -->
+        <div class="phone-mockup">
+          <div class="phone-header">
+            <div class="speaker"></div>
+            <div class="contact-info">
+              <div class="avatar">R</div>
+              <div>
+                <div class="contact-name">Razorpay Subscription Bot</div>
+                <div class="contact-status">Verified Business • Online</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="interactive-chat-messages">
+            <div class="chat-time-divider">Today</div>
+            <div class="chat-msg bot">
+              Hi Aarav! 👋 Your card ending <strong>4321</strong> for StreamFlow Premium (₹999) expires in 3 days. 
+              <br><br>Tap below to update your payment method securely right here in chat!
+            </div>
+          </div>
+
+          <div class="chat-quick-actions" id="chat-actions">
+            <button class="chat-action-btn" id="btn-update-card">💳 Update Card Now</button>
+            <button class="chat-action-btn secondary" id="btn-remind-later">⏰ Remind Later</button>
+          </div>
+        </div>
+
+        <!-- Flow State Inspector -->
+        <div class="flow-inspector glass-card">
+          <h3>Agent Flow State Inspector</h3>
+          <p>Watch how the CardUpdateAgent manages session state, RBI tokenization, and immediate retries behind the scenes.</p>
+
+          <div class="flow-steps">
+            <div class="flow-step-item done" id="step-init">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>Session Initiated</strong>
+                <span>Generated secure tokenized session token sess_8f29d10</span>
+              </div>
+            </div>
+
+            <div class="flow-step-item" id="step-auth">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>Customer Authenticated</strong>
+                <span>Verified phone number + session OTP</span>
+              </div>
+            </div>
+
+            <div class="flow-step-item" id="step-token">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>Vault Tokenization</strong>
+                <span>Card converted to RBI-compliant network token via Razorpay</span>
+              </div>
+            </div>
+
+            <div class="flow-step-item" id="step-retry">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <strong>Immediate Retry & Save</strong>
+                <span>Charged ₹999 on new token; subscription set to active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-reasoning-box" id="agent-reasoning">
+            <div class="reasoning-title">💡 Agent Rationale</div>
+            <div class="reasoning-body">
+              Card ending 4321 marked high risk due to card expiry. Prompting in WhatsApp yields 3.5x higher conversion than sending customer to merchant web portal.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI / Revenue Leakage Calculator -->
+  <section class="section" id="calculator">
+    <div class="section-container">
+      <div class="section-header center">
+        <span class="section-badge">REVENUE LEAKAGE CALCULATOR</span>
+        <h2 class="section-title">Calculate Your Recoverable Revenue</h2>
+        <p class="section-subtitle">Estimate how much recurring revenue your subscription business can recover annually.</p>
+      </div>
+
+      <div class="calc-card glass-card">
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="input-group">
+              <label>
+                <span>Monthly Recurring Revenue (MRR)</span>
+                <strong id="mrr-val">₹50,00,000</strong>
+              </label>
+              <input type="range" id="mrr-range" min="500000" max="50000000" step="500000" value="5000000">
+            </div>
+
+            <div class="input-group">
+              <label>
+                <span>Payment Failure Rate (%)</span>
+                <strong id="fail-val">8.0%</strong>
+              </label>
+              <input type="range" id="fail-range" min="2" max="20" step="0.5" value="8">
+            </div>
+
+            <div class="input-group">
+              <label>
+                <span>Baseline Recovery Rate (%)</span>
+                <strong id="base-val">35%</strong>
+              </label>
+              <input type="range" id="base-range" min="15" max="60" step="1" value="35">
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="result-box">
+              <div class="res-label">Annual Revenue at Risk</div>
+              <div class="res-value red" id="res-risk">₹48,00,000</div>
+              <div class="res-sub">Unrecovered payment failures every year</div>
+            </div>
+
+            <div class="result-box highlight">
+              <div class="res-label">Projected Saved by Agent Suite</div>
+              <div class="res-value green" id="res-saved">₹20,16,000</div>
+              <div class="res-sub">Based on +28% recovery uplift with closed-loop agents</div>
+            </div>
+
+            <div class="result-footer">
+              <span>Net Annual ROI: <strong id="res-roi">420%</strong></span>
+              <button class="btn btn-sm btn-primary" id="calc-run-sim-btn">Test with Live Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Intelligence & Database Explorer -->
+  <section class="section alt-bg" id="intelligence">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">LIVE INTELLIGENCE EXPLORER</span>
+        <h2 class="section-title">Live Subscriber & Risk Intelligence</h2>
+        <p class="section-subtitle">Real-time risk scores and audit logs powered by Python backend</p>
+      </div>
+
+      <div class="intel-controls">
+        <div class="search-bar" style="width: 300px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="intel-search-input" placeholder="Filter by subscriber name or email...">
+        </div>
+
+        <div class="filter-chips">
+          <button class="filter-chip active" data-risk="">All Subscribers</button>
+          <button class="filter-chip" data-risk="high">🔥 High Risk</button>
+          <button class="filter-chip" data-risk="medium">⚡ Medium Risk</button>
+          <button class="filter-chip" data-risk="low">🟢 Low Risk</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Subscriber</th>
+                <th>Plan & Amount</th>
+                <th>Tenure</th>
+                <th>LTV</th>
+                <th>Card Expiry</th>
+                <th>Risk Score & Tier</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="intel-table-body">
+              <tr><td colspan="8" style="text-align:center; padding:30px;">Loading live database...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Subscriber Detail -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/main.js" type="module"></script>
+</body>
+</html>

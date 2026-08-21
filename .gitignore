@@ -1,0 +1,37 @@
+# node modules & dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Environment & database
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+recovery.db
+recovery.db-journal
+recovery.db-shm
+recovery.db-wal
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Python bytecode & cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS metadata
+.DS_Store
+*.pem
