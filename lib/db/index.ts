@@ -1,8 +1,10 @@
 import Database from 'better-sqlite3';
 import { readFileSync, existsSync, copyFileSync } from 'fs';
 import { join } from 'path';
+import { seed } from './seed';
 
 let db: Database.Database | null = null;
+let isSeeded = false;
 
 export function getDb(): Database.Database {
   if (!db) {
@@ -27,6 +29,20 @@ export function getDb(): Database.Database {
     if (existsSync(schemaPath)) {
       const schema = readFileSync(schemaPath, 'utf-8');
       db.exec(schema);
+    }
+
+    // Auto-seed on Vercel or empty database
+    if (!isSeeded) {
+      try {
+        const row = db.prepare('SELECT COUNT(*) as count FROM subscribers').get() as { count: number } | undefined;
+        if (!row || row.count === 0) {
+          console.log('⚡ Auto-seeding empty database...');
+          seed(db);
+        }
+        isSeeded = true;
+      } catch (e) {
+        console.error('Auto-seed check error:', e);
+      }
     }
   }
   return db;

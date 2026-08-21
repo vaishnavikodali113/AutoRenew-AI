@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { getDb, run } from './index';
+import type Database from 'better-sqlite3';
 
 function randomFrom<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -24,7 +25,6 @@ function monthsAgo(months: number): string {
 const FIRST_NAMES = ['Aarav','Priya','Rohan','Ananya','Vikram','Sneha','Arjun','Kavya','Aditya','Meera','Rahul','Ishita','Karan','Diya','Nikhil','Riya','Siddharth','Pooja','Varun','Nisha','Amit','Shreya','Dev','Tanvi','Manish','Simran','Raj','Anjali','Suresh','Neha'];
 const LAST_NAMES = ['Sharma','Patel','Kumar','Gupta','Singh','Joshi','Mehta','Reddy','Nair','Iyer','Banerjee','Agarwal','Verma','Rao','Shah','Pillai','Mishra','Das','Choudhary','Tiwari'];
 const DOMAINS = ['gmail.com', 'outlook.com', 'yahoo.com', 'company.co'];
-const NETWORKS = ['visa', 'mastercard', 'rupay', 'amex'];
 const PLANS = ['plan_basic', 'plan_standard', 'plan_premium', 'plan_enterprise'];
 const PLAN_AMOUNTS: Record<string, number> = {
   plan_basic: 299,
@@ -34,9 +34,9 @@ const PLAN_AMOUNTS: Record<string, number> = {
 };
 const FAIL_REASONS = ['card_expired', 'insufficient_funds', 'bank_declined', 'network_error', 'risk_block', 'invalid_card'];
 
-export function seed() {
-  const db = getDb();
-  console.log('🌱 Seeding production database schema...');
+export function seed(customDb?: Database.Database) {
+  const db = customDb || getDb();
+  console.log('🌱 Seeding database schema...');
 
   // Clear existing
   db.exec(`
@@ -59,10 +59,10 @@ export function seed() {
   ];
 
   for (const m of merchants) {
-    run(`INSERT INTO merchants (id, name, business_type, monthly_recurring_revenue, max_discount_pct, max_grace_period_days, discount_risk_threshold, discount_ltv_threshold)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [
+    db.prepare(`INSERT INTO merchants (id, name, business_type, monthly_recurring_revenue, max_discount_pct, max_grace_period_days, discount_risk_threshold, discount_ltv_threshold)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(
       m.id, m.name, m.business_type, m.mrr, m.max_disc, m.max_grace, m.risk_thresh, m.ltv_thresh
-    ]);
+    );
   }
 
   const now = new Date();
@@ -84,10 +84,10 @@ export function seed() {
       const ltv = Math.round(amount * tenure * (0.8 + Math.random() * 0.4));
       const engagement = Math.round(10 + Math.random() * 90);
 
-      run(`INSERT INTO subscribers (id, merchant_id, name, email, phone, plan_id, ltv, tenure_months, engagement_score, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
+      db.prepare(`INSERT INTO subscribers (id, merchant_id, name, email, phone, plan_id, ltv, tenure_months, engagement_score, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
         subId, m.id, name, email, phone, planId, ltv, tenure, engagement, monthsAgo(tenure)
-      ]);
+      );
 
       // Payment Method
       const cardId = uuidv4();
@@ -105,10 +105,10 @@ export function seed() {
         expYear = now.getFullYear() + randomInt(1, 3);
       }
 
-      run(`INSERT INTO payment_methods (id, subscriber_id, card_last4, card_expiry_month, card_expiry_year, token_id, is_primary)
-           VALUES (?, ?, ?, ?, ?, ?, 1)`, [
+      db.prepare(`INSERT INTO payment_methods (id, subscriber_id, card_last4, card_expiry_month, card_expiry_year, token_id, is_primary)
+           VALUES (?, ?, ?, ?, ?, ?, 1)`).run(
         cardId, subId, String(randomInt(1000, 9999)), expMonth, expYear, `tok_${uuidv4().slice(0, 16)}`
-      ]);
+      );
 
       // Subscription
       const subscriptionId = uuidv4();
@@ -116,10 +116,10 @@ export function seed() {
       let subStatus = 'active';
       if (profile === 'churning') subStatus = randomFrom(['active', 'pending', 'halted']);
 
-      run(`INSERT INTO subscriptions (id, subscriber_id, plan_id, status, next_renewal_date, billing_amount)
-           VALUES (?, ?, ?, ?, ?, ?)`, [
+      db.prepare(`INSERT INTO subscriptions (id, subscriber_id, plan_id, status, next_renewal_date, billing_amount)
+           VALUES (?, ?, ?, ?, ?, ?)`).run(
         subscriptionId, subId, planId, subStatus, daysFromNow(renewalDays), amount
-      ]);
+      );
 
       // Payment Attempts
       let failureCount = 0;
@@ -132,10 +132,10 @@ export function seed() {
 
         if (payStatus === 'failed') failureCount++;
 
-        run(`INSERT INTO payment_attempts (id, subscription_id, attempted_at, status, failure_reason, retry_count)
-             VALUES (?, ?, ?, ?, ?, 0)`, [
+        db.prepare(`INSERT INTO payment_attempts (id, subscription_id, attempted_at, status, failure_reason, retry_count)
+             VALUES (?, ?, ?, ?, ?, 0)`).run(
           uuidv4(), subscriptionId, attemptedAt, payStatus, failReason
-        ]);
+        );
       }
 
       // Risk Score
@@ -145,10 +145,10 @@ export function seed() {
         const tier = score >= 70 ? 'high' : score >= 40 ? 'medium' : 'low';
         const reason = `Card expires ${expMonth}/${expYear}. Past failures: ${failureCount}. Engagement: ${engagement}/100.`;
 
-        run(`INSERT INTO risk_scores (id, subscriber_id, subscription_id, score, tier, reason, scored_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`, [
+        db.prepare(`INSERT INTO risk_scores (id, subscriber_id, subscription_id, score, tier, reason, scored_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`).run(
           uuidv4(), subId, subscriptionId, score, tier, reason, daysFromNow(-randomInt(1, 5))
-        ]);
+        );
       }
 
       // Dunning Actions
@@ -159,23 +159,23 @@ export function seed() {
         const channel = randomFrom(channels);
         const offerDisc = (ltv > 5000 && score >= 70) ? 10 : 0;
 
-        run(`INSERT INTO dunning_actions (id, subscriber_id, failure_count, channel, tone, offer_discount, message, sent_at, outcome)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
+        db.prepare(`INSERT INTO dunning_actions (id, subscriber_id, failure_count, channel, tone, offer_discount, message, sent_at, outcome)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
           uuidv4(), subId, failureCount, channel, tone, offerDisc,
           `Hi ${first}, payment of ₹${amount} for your ${planId} failed. Please update card.`,
           daysFromNow(-randomInt(1, 7)),
           randomFrom(['sent', 'delivered', 'opened', 'clicked', 'converted'])
-        ]);
+        );
       }
 
       // Agent Events
       if (profile !== 'healthy') {
-        run(`INSERT INTO agent_events (id, agent_name, subscriber_id, event_type, payload, created_at)
-             VALUES (?, ?, ?, ?, ?, ?)`, [
+        db.prepare(`INSERT INTO agent_events (id, agent_name, subscriber_id, event_type, payload, created_at)
+             VALUES (?, ?, ?, ?, ?, ?)`).run(
           uuidv4(), 'churn_prediction', subId, 'risk_scored',
           JSON.stringify({ score: profile === 'expired_card' ? 85 : 60, tier: profile === 'expired_card' ? 'high' : 'medium' }),
           daysFromNow(-randomInt(1, 7))
-        ]);
+        );
       }
 
       totalSubscribers++;
@@ -189,8 +189,8 @@ export function seed() {
       const recovered = randomInt(1, fails);
       const avgAmt = m.business_type === 'saas' ? 2500 : 999;
 
-      run(`INSERT INTO recovery_metrics (id, merchant_id, date, total_renewals, total_failures, total_recovered, revenue_at_risk, revenue_recovered, prevention_saves, recovery_saves, discount_cost, avg_time_to_recovery, churn_rate, in_chat_completions, in_chat_attempts)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, [
+      db.prepare(`INSERT INTO recovery_metrics (id, merchant_id, date, total_renewals, total_failures, total_recovered, revenue_at_risk, revenue_recovered, prevention_saves, recovery_saves, discount_cost, avg_time_to_recovery, churn_rate, in_chat_completions, in_chat_attempts)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
         uuidv4(), m.id, date, renewals, fails, recovered,
         fails * avgAmt, recovered * avgAmt,
         Math.floor(recovered * 0.3), Math.ceil(recovered * 0.7),
@@ -198,13 +198,9 @@ export function seed() {
         +(1.5 + Math.random() * 3).toFixed(1),
         +((fails - recovered) / renewals * 100).toFixed(1),
         randomInt(1, 4), randomInt(3, 6)
-      ]);
+      );
     }
   }
 
-  console.log(`✅ Seeded ${totalSubscribers} subscribers across ${merchants.length} merchants.`);
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  seed();
+  console.log(`✅ Seeded ${totalSubscribers} subscribers.`);
 }
